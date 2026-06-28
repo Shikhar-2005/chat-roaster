@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Group Chat Roaster</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen flex flex-col items-center justify-center p-6">
+  <div class="max-w-xl w-full bg-gray-800 p-8 rounded-2xl shadow-2xl border border-gray-700">
+    <h1 class="text-3xl font-black tracking-tight mb-2 text-center text-white">Group Chat Roaster</h1>
+    <p class="text-gray-400 mb-8 text-center text-sm">Upload your WhatsApp export .txt file to get a brutal AI analysis.</p>
+
+    <div class="mb-6">
+      <label class="block text-gray-300 font-medium mb-2 text-xs uppercase tracking-wider">WhatsApp Chat Log (.txt)</label>
+      <input type="file" id="chatFile" accept=".txt" class="w-full p-4 border border-gray-600 rounded-xl bg-gray-700 text-gray-200 cursor-pointer file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-white file:text-black hover:file:bg-gray-200">
+    </div>
+
+    <button onclick="uploadAndRoast()" id="submitBtn" class="w-full bg-white text-black font-bold py-4 rounded-xl hover:bg-gray-200 transition shadow-lg text-sm uppercase tracking-wide">
+      Generate Roast Report
+    </button>
+
+    <div id="loading" class="hidden mt-8 text-center text-gray-400 font-medium animate-pulse text-sm">
+      Analyzing conversational patterns... preparing the roast.
+    </div>
+
+    <div id="result" class="mt-8 text-gray-300 leading-relaxed text-sm bg-gray-900 p-6 rounded-xl border border-gray-700 hidden max-h-[500px] overflow-y-auto whitespace-pre-line"></div>
+  </div>
+
+  <script>
+    async function uploadAndRoast() {
+      const fileInput = document.getElementById('chatFile');
+      const resultDiv = document.getElementById('result');
+      const loadingDiv = document.getElementById('loading');
+      const btn = document.getElementById('submitBtn');
+
+      if (!fileInput.files.length) {
+        alert("Please upload a WhatsApp export file first.");
+        return;
+      }
+
+      loadingDiv.classList.remove('hidden');
+      resultDiv.classList.add('hidden');
+      btn.disabled = true;
+
+      const formData = new FormData();
+      formData.append('chatFile', fileInput.files[0]);
+
+      try {
+        const response = await fetch('/api/roast', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+        
+        if (data.error) throw new Error(data.error);
+        
+        let formattedText = data.roast.replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>');
+        
+        resultDiv.innerHTML = formattedText;
+        resultDiv.classList.remove('hidden');
+      } catch (error) {
+        resultDiv.innerHTML = `<span class="text-red-400 font-semibold">Error: ${error.message}</span>`;
+        resultDiv.classList.remove('hidden');
+      } finally {
+        loadingDiv.classList.add('hidden');
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
