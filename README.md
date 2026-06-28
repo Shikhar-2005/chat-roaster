@@ -89,4 +89,4 @@ This project is open-source. Feel free to fork it, roast your friends, and make 
 
 ---
 
-*Built with Node.js + Google Gemini. Feelings not included.*
+
