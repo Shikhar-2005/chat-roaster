@@ -1,10 +1,10 @@
-# Group Chat Roaster 🔥
+# Group Chat Roaster
 
 A brutal, unfiltered AI-powered behavioral analysis tool for your WhatsApp group chats. Upload your chat history and let the AI roast your group's communication style, archetypes, and chaotic energy.
 
 ---
 
-## 🚀 Features
+## Features
 
 - **Unfiltered Analysis** — Deep insights into your group's true dynamics
 - **Archetype Identification** — Discover who is the *Chaos Agent*, the *Ghost*, or the *Group Mom*
@@ -24,14 +24,14 @@ A brutal, unfiltered AI-powered behavioral analysis tool for your WhatsApp group
 
 ---
 
-## 📋 Prerequisites
+## Prerequisites
 
 - [Node.js](https://nodejs.org/) installed on your machine
 - A **Google Gemini API Key** from [Google AI Studio](https://aistudio.google.com/)
 
 ---
 
-## ⚙️ Installation
+## Installation
 
 1. **Clone the repository**
    ```bash
@@ -58,11 +58,11 @@ A brutal, unfiltered AI-powered behavioral analysis tool for your WhatsApp group
 
 5. **Open in browser**
 
-   Navigate to `http://localhost:3000` and start roasting! 🔥
+   Navigate to `http://localhost:3000` and start roasting!
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 chat-roaster/
@@ -76,14 +76,14 @@ chat-roaster/
 
 ---
 
-## ⚠️ Important
+## Important
 
 > **Never commit your `.env` file to GitHub.**  
 > API keys are private credentials. This project's `.gitignore` excludes `.env` by default — but always verify before pushing, especially on new machines or forks.
 
 ---
 
-## 📄 License
+## License
 
 This project is open-source. Feel free to fork it, roast your friends, and make it even more savage.
 
